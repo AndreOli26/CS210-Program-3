@@ -1,3 +1,4 @@
+
 // HashMap.tpp -- implementation of HashMap<V>. Included at the end of HashMap.h.
 //
 // Name: Andre Oliver
@@ -194,3 +195,142 @@ void HashMap<V>::rehash(std::size_t newBucketCount) {
     buckets_ = newBuckets;
 
 }
+
+// HashMap.tpp -- implementation of HashMap<V>. Included at the end of HashMap.h.
+//
+// Name: Andre Oliver
+// SDSU ID: 132940571
+//
+// Every function below is a stub that compiles but does nothing useful.
+// Replace each TODO with your implementation.
+
+template <class V>
+HashMap<V>::HashMap() : HashMap(DEFAULT_BUCKETS) {}
+
+template <class V>
+HashMap<V>::HashMap(std::size_t initialBuckets) {
+    // TODO
+    if (initialBuckets <= 0) {
+        throw std::invalid_argument("initialBuckets must be greater than 0");
+    }
+    numBuckets_ = initialBuckets;
+    numElements_ = 0;
+    buckets_ = new Node*[initialBuckets]();
+}
+
+template <class V>
+HashMap<V>::~HashMap() {
+    // TODO
+    Node* current = buckets_[i];
+    while (current != nullptr) {
+        Node* next = current->next;
+        delete current;
+        current = next;
+    }
+    delete[] buckets_;
+    buckets_ = nullptr;
+    numBuckets_ = 0;
+    numElements_ = 0;
+
+}
+
+template <class V>
+bool HashMap<V>::put(const std::string& key, const V& value) {
+    // TODO
+    if (buckets_[key] != nullptr) {
+        buckets_[key]->value = value;
+        return true;
+    }else {
+        buckets_[key] = value;
+        return false;
+    }
+}
+
+template <class V>
+std::optional<V> HashMap<V>::get(const std::string& key) const {
+    // TODO
+    if (buckets_[key] != nullptr) {
+        return buckets_[key]->value;
+    }else {
+        return std::nullopt;
+    }
+}
+
+template <class V>
+bool HashMap<V>::contains(const std::string& key) const {
+    // TODO
+    (void)key;
+    Node* current = buckets_[i];
+    while (current != nullptr) {
+        if (current->value == key) {
+            return true;
+        }
+        current = current->next;
+    }
+    return false;
+}
+
+template <class V>
+bool HashMap<V>::remove(const std::string& key) {
+    // TODO
+    if (buckets_[key] != nullptr) {
+        buckets_[key]->value = null;
+        return true;
+    }
+    return false;
+}
+
+template <class V>
+std::size_t HashMap<V>::size() const {
+    return size_;
+}
+
+template <class V>
+bool HashMap<V>::empty() const {
+    return size_ == 0;
+}
+
+template <class V>
+std::size_t HashMap<V>::bucketCount() const {
+    return buckets_.size();
+}
+
+template <class V>
+double HashMap<V>::loadFactor() const {
+    // TODO
+    return size() / bucketCount();
+}
+
+template <class V>
+std::size_t HashMap<V>::longestChain() const {
+    // TODO
+    int count = 0;
+    Node* current = buckets_[i];
+    while (current != nullptr) {
+        if (current->value != null) {
+            ++count;
+        }else {∞
+            count = 0;
+        }
+        current = current->next;
+    }
+    return count;
+}
+
+template <class V>
+std::size_t HashMap<V>::hashString(const std::string& s) {
+    // TODO: design your own hash function. Do not call std::hash.
+    // Justify your choice in your report.
+    int total{0}; //total value when adding all the characters in s
+    for (char c : s) { //go through each character
+        total += static_cast<int>(c); //cast each character into int equivalent, add to total
+    }
+    return total % numBuckets_; //returns its key
+}
+
+template <class V>
+void HashMap<V>::rehash(std::size_t newBucketCount) {
+    // TODO
+    numBuckets_ = newBucketCount;
+}
+
