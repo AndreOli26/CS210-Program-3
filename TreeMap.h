@@ -117,7 +117,7 @@ private:
 //
 // Name: Andre Oliver
 // SDSU ID: 132940571
-// Variant implemented (standard RB or LLRB):
+// Variant implemented (standard RB or LLRB): standard RB
 //
 // RULES
 //  - Do NOT change anything in the public section. The grader compiles
@@ -203,6 +203,8 @@ private:
     std::size_t size_ = 0;
 
     // Add your own private members below this line.
+    void DestroyRecursive(Node* root);
+    int heightHelper(Node* root) const;
 };
 
 #include "TreeMap.tpp"

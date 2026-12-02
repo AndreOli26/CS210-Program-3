@@ -167,13 +167,36 @@ void TreeMap<K, V>::heightHelper(Node* root) {
 template <std::totally_ordered K, class V>
 TreeMap<K, V>::~TreeMap() {
     // TODO
+        DestroyRecursive(root);
+        root = nullptr;
 }
 
 template <std::totally_ordered K, class V>
 bool TreeMap<K, V>::put(const K& key, const V& value) {
     // TODO
-    (void)key; (void)value;
-    return false;
+    if (root == nullptr) {
+        root = new Node<K, V>(key, value, nullptr, nullptr);
+        return false;
+    }
+   Node* curr = root;
+    while (curr != nullptr) {
+        if (key == curr->key) {
+            curr->value = value;
+            return true;
+        }else if (key < curr->key) {
+            if (curr->left == nullptr) {
+                curr->left = new Node<K, V>(key, value, nullptr, nullptr);
+                return false;
+            }
+            curr = curr->left;
+        }else {
+            if (curr->right == nullptr) {
+                curr->right = new Node<K, V>(key, value, nullptr, nullptr);
+                return false;
+            }
+            curr = curr->right;
+        }
+    }
 }
 
 template <std::totally_ordered K, class V>
