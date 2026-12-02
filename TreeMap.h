@@ -97,8 +97,16 @@ private:
     std::size_t size_ = 0;
 
     // Add your own private members below this line.
+
     void DestroyRecursive(Node* root);
     int heightHelper(Node* root) const;
+    void keyHelper(Node* node, std::vector<K>& out) const;
+    bool isRed(Node* node) const;
+    Node* rotateLeft(Node* o);
+    Node* rotateRight(Node* p);
+    Node* putHelper(Node* node, const K& key, const V& value, bool& updated, bool& inserted);
+    void flipColor(Node* parent);
+    void pushRed(Node* node);
 };
 
 #include "TreeMap.tpp"
